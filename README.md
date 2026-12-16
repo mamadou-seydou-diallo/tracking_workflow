@@ -535,9 +535,9 @@ Ce dépôt documente un projet réalisé dans le cadre d'un stage. Il est volont
 
 ## 16. Auteur
 
-**[Votre nom]**, étudiant en Master 2 Mathématiques appliquées (Probabilités et statistiques), Université de Lorraine.
+**Mamadou Seydou Diallo**, étudiant en Master 2 Mathématiques appliquées (Probabilités et statistiques), Université de Lorraine.
 
-- LinkedIn : [lien]
-- E-mail : [adresse]
+- LinkedIn : www.linkedin.com/in/msdiallo-data-scientist
+- E-mail : msdiallo1441@gmail.com
 
 > Projet réalisé pendant un stage de fin d'études. Les retours sont les bienvenus.
