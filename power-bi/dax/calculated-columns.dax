@@ -1,0 +1,92 @@
+// =============================================================================
+//  Tracking : colonnes calculées du modèle Power BI
+//  Table source : 'Journal des dossiers'   |   Table de paramètres : SLA_Cible
+//
+//  Les libellés d'équipe sont génériques (voir sample-data/journal_exemple.csv).
+//  Adapter les listes IN { ... } aux libellés réels de la liste SharePoint.
+// =============================================================================
+
+
+// -----------------------------------------------------------------------------
+// 1. Groupe équipe
+//    Rattache chaque équipe à un groupe. Les valeurs inconnues (faute de saisie,
+//    nouvelle équipe) tombent dans "À classer" : elles restent visibles au lieu
+//    de disparaître des calculs.
+// -----------------------------------------------------------------------------
+Groupe équipe =
+VAR e = TRIM ( 'Journal des dossiers'[Equipe_Etape] )
+RETURN
+    SWITCH (
+        TRUE (),
+        e IN { "CHARGE_AFFAIRES", "ASSISTANTE", "CHEF_DEPT" },               "Corporate",
+        e IN { "CONSEILLER", "CHEF_AGENCE" },                                 "Retail",
+        e IN { "ANALYSTE", "CHEF_SERVICE_ANALYSE",
+               "CHEF_DEPT_CREDIT", "DIR_CREDIT" },                            "Crédit",
+        e = "DIR_CLIENTELE",                                                  "Direction clientèle",
+        "À classer"
+    )
+
+
+// -----------------------------------------------------------------------------
+// 2. Équipe SLA
+//    Un acteur peut intervenir dans plusieurs circuits (ici DIR_CLIENTELE).
+//    Son temps est alors rattaché au SEGMENT DU DOSSIER, déduit des étapes
+//    commerciales de ce même dossier, et non à l'acteur lui-même.
+// -----------------------------------------------------------------------------
+Équipe SLA =
+VAR d      = 'Journal des dossiers'[N_Dossier]
+VAR e      = TRIM ( 'Journal des dossiers'[Equipe_Etape] )
+VAR lignes = FILTER ( ALL ( 'Journal des dossiers' ), 'Journal des dossiers'[N_Dossier] = d )
+VAR segment =
+    SWITCH (
+        TRUE (),
+        COUNTROWS ( FILTER ( lignes, 'Journal des dossiers'[Groupe équipe] = "Corporate" ) ) > 0, "Corporate",
+        COUNTROWS ( FILTER ( lignes, 'Journal des dossiers'[Groupe équipe] = "Retail" ) ) > 0,    "Retail",
+        "À classer"
+    )
+RETURN
+    IF ( e = "DIR_CLIENTELE", segment, 'Journal des dossiers'[Groupe équipe] )
+
+
+// -----------------------------------------------------------------------------
+// 3. Durée ouvrée (jours)
+//    Durée de l'étape SANS les samedis ni les dimanches.
+//    Principe : durée totale - somme, pour chaque jour du calendrier compris
+//    entre réception et fin, de la part de ce jour située dans un week-end.
+//    WEEKDAY(j, 2) : lundi = 1 ... dimanche = 7  (>= 6 : samedi ou dimanche).
+//    Une étape encore ouverte (pas de date de fin) n'a pas de durée.
+// -----------------------------------------------------------------------------
+Durée ouvrée (jours) =
+VAR s = 'Journal des dossiers'[Date_reception]
+VAR e = 'Journal des dossiers'[Date_fin]
+RETURN
+    IF (
+        ISBLANK ( s ) || ISBLANK ( e ),
+        BLANK (),
+        ( e - s )
+            - SUMX (
+                GENERATESERIES ( INT ( s ), INT ( e ), 1 ),
+                VAR j = [Value]
+                RETURN
+                    IF (
+                        WEEKDAY ( j, 2 ) >= 6,
+                        MAX ( 0, MIN ( e, j + 1 ) - MAX ( s, j ) ),
+                        0
+                    )
+            )
+    )
+
+
+// -----------------------------------------------------------------------------
+// 4. SLA cible, écart et dépassement
+//    SLA_Cible contient une ligne par équipe (colonnes : Equipe, SLA_Jours),
+//    saisie dans Power BI et modifiable équipe par équipe.
+//    Relation : 'Journal des dossiers'[Équipe SLA]  (plusieurs)  ->  SLA_Cible[Equipe]  (un)
+// -----------------------------------------------------------------------------
+SLA Cible (jours) = RELATED ( SLA_Cible[SLA_Jours] )
+
+Ecart (jours) =
+    'Journal des dossiers'[Durée ouvrée (jours)] - 'Journal des dossiers'[SLA Cible (jours)]
+
+Dépassement SLA =
+    IF ( 'Journal des dossiers'[Ecart (jours)] > 0, "Oui", "Non" )
