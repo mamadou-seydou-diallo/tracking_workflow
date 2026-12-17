@@ -393,8 +393,8 @@ Dans la première version, l'équipe destinataire devait être saisie dans le ta
 | Mail renvoyé ou reçu deux fois | Une seule étape subsiste ; date de réception du dernier envoi s'il date de moins de 30 minutes | ✅ Validé |
 | Objet avec préfixe `RE:` ou espace entre deux tags | Le numéro de dossier est extrait correctement | ✅ Validé |
 | Étape à cheval sur un week-end | Les samedis et dimanches sont retirés de la durée ouvrée | ✅ Validé (calcul vérifié sur exemple) |
-| Clôture par `[STATUT-APPROUVE]` ou `[STATUT-REJETE]` | Dernière étape fermée, sans nouvelle étape | ⏳ Prévu, à observer en conditions réelles |
-| Retour pour complément vers une équipe antérieure | Traité comme une transmission | ⏳ À observer en conditions réelles |
+| Clôture par `[STATUT-APPROUVE]` ou `[STATUT-REJETE]` | Dernière étape fermée, sans nouvelle étape | ✅ Validé |
+| Retour pour complément vers une équipe antérieure | Traité comme une transmission | ✅ Validé |
 
 ### Résultats
 
