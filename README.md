@@ -285,7 +285,7 @@ Le modèle compte deux tables : `Journal des dossiers` et `SLA_Cible` (un délai
 |---|---|
 | `Groupe équipe` | Rattache chaque équipe à un groupe. Les valeurs inconnues tombent dans `À classer` : les fautes de saisie restent **visibles** au lieu de disparaître. |
 | `Équipe SLA` | Groupe de l'équipe, sauf pour un acteur partagé entre deux circuits, qui prend le **segment du dossier**. |
-| `Durée ouvrée (jours)` | Durée de l'étape **sans les samedis ni les dimanches**. |
+| `Durée ouvrée (jours)` | Durée de l'étape en **heures de travail** et **sans les samedis ni les dimanches**. |
 | `SLA Cible (jours)` | Délai cible lu dans `SLA_Cible`. |
 | `Ecart (jours)` | Durée ouvrée moins SLA cible. |
 | `Dépassement SLA` | `Oui` si l'écart est positif. |
@@ -294,24 +294,25 @@ Le modèle compte deux tables : `Journal des dossiers` et `SLA_Cible` (un délai
 
 ```dax
 Durée ouvrée (jours) =
-VAR s = 'Journal des dossiers'[Date_reception]
-VAR e = 'Journal des dossiers'[Date_fin]
+VAR hDebut = 8
+VAR hFin = 17
+VAR heuresParJour = hFin - hDebut
+VAR s = ’Journal des dossiers’[Date de réception]
+VAR e = IF(ISBLANK(’Journal des dossiers’[Date fin]), NOW(), ’Journal des dossiers’[Date fin])
 RETURN
-    IF (
-        ISBLANK ( s ) || ISBLANK ( e ),
-        BLANK (),
-        ( e - s )
-            - SUMX (
-                GENERATESERIES ( INT ( s ), INT ( e ), 1 ),
-                VAR j = [Value]
-                RETURN
-                    IF (
-                        WEEKDAY ( j, 2 ) >= 6,
-                        MAX ( 0, MIN ( e, j + 1 ) - MAX ( s, j ) ),
-                        0
-                    )
-            )
-    )
+IF(
+ISBLANK(s),
+BLANK(),
+DIVIDE(
+SUMX(
+GENERATESERIES(INT(s), INT(e), 1),
+VAR j = [Value]
+VAR debutJour = j + hDebut / 24
+VAR finJour = j + hFin / 24
+RETURN IF(WEEKDAY(j, 2) <= 5, MAX(0, MIN(e, finJour) - MAX(s, debutJour)), 0)) * 24,
+heuresParJour
+)
+)
 ```
 
 **Acteur partagé entre deux circuits.** Un même acteur peut intervenir dans plusieurs circuits. Son temps est rattaché au segment du dossier, déduit des étapes commerciales de ce dossier.
