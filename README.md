@@ -467,15 +467,14 @@ C'est la partie qui montre la méthode : chaque problème a été diagnostiqué 
 - **Dépendance au tag et aux adresses** : un mail sans numéro de dossier n'est pas suivi. Une adresse absente de la Table de routage oblige à utiliser le tag.
 - **Erreur de destinataire** : un mail envoyé à la mauvaise équipe, puis renvoyé à la bonne, laisse une étape parasite de courte durée.
 - **Mails rappelés** : non détectés (le connecteur ne propose aucun déclencheur pour un rappel).
-- **Durée ouvrée simplifiée** : seuls les week-ends sont retirés. Les jours fériés et les heures de nuit sont comptés.
-- **SLA provisoire** : un seuil par défaut, en attendant des valeurs validées par la direction.
+- **Durée ouvrée simplifiée** : seuls les week-ends et heures de travail sont retirés. Les jours fériés sont comptés.
 - **Volumes faibles** : les résultats viennent de la phase de test.
 - **Propriété du flux** : il s'exécute avec les connexions de son propriétaire.
 
 ### Perspectives
 
 1. **Pérenniser** : transférer la propriété du flux à un compte de service et activer une alerte en cas d'échec.
-2. **Affiner le calcul du temps** : exclure les jours fériés et limiter le calcul aux heures de travail.
+2. **Affiner le calcul du temps** : exclure les jours fériés.
 3. **Gérer les corrections** : tag dédié pour annuler une étape saisie par erreur, et écarter les messages de rappel au niveau du déclencheur.
 4. **Passer à des indicateurs statistiques robustes** : médiane, percentile élevé, dispersion des durées.
 5. **Enrichir le suivi** : statut global par dossier, équipe à l'origine du dépassement, évolution du taux de respect dans le temps.
