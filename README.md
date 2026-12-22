@@ -34,9 +34,8 @@
 11. [Compétences démontrées](#11-compétences-démontrées)
 12. [Limites et perspectives](#12-limites-et-perspectives)
 13. [Reproduire ce projet](#13-reproduire-ce-projet)
-14. [Structure du dépôt](#14-structure-du-dépôt)
-15. [Confidentialité et données](#15-confidentialité-et-données)
-16. [Auteur](#16-auteur)
+14. [Confidentialité et données](#14-confidentialité-et-données)
+15. [Auteur](#15-auteur)
 
 ---
 
@@ -503,27 +502,8 @@ Pour essayer le modèle Power BI sans SharePoint, importez [`sample-data/journal
 
 ---
 
-## 14. Structure du dépôt
 
-```text
-tracking-workflow/
-├── README.md                          ← ce document
-├── docs/
-│   └── guide-utilisateur.md           ← guide remis aux équipes
-├── power-automate/
-│   └── expressions.md                 ← actions et expressions du flux, annotées
-├── power-bi/
-│   └── dax/
-│       └── calculated-columns.dax     ← colonnes calculées (DAX)
-├── sharepoint/
-│   └── schema.md                      ← modèle de données des deux listes
-└── sample-data/
-    └── journal_exemple.csv            ← jeu de données fictif
-```
-
----
-
-## 15. Confidentialité et données
+## 14. Confidentialité et données
 
 Ce dépôt documente un projet réalisé dans le cadre d'un stage. Il est volontairement **générique** :
 
@@ -533,7 +513,7 @@ Ce dépôt documente un projet réalisé dans le cadre d'un stage. Il est volont
 
 ---
 
-## 16. Auteur
+## 15. Auteur
 
 **Mamadou Seydou Diallo**, étudiant en Master 2 Mathématiques appliquées (Probabilités et statistiques), Université de Lorraine.
 
