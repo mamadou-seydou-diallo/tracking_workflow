@@ -515,7 +515,7 @@ Ce dépôt documente un projet réalisé dans le cadre d'un stage. Il est volont
 
 ## 15. Auteur
 
-**Mamadou Seydou Diallo**, étudiant en Master 2 Mathématiques appliquées (Probabilités et statistiques), Université de Lorraine.
+**Mamadou Seydou Diallo**, titulaire d’un Master 2 en Mathématiques appliquées, spécialité Probabilités et Statistiques appliquées, obtenu à l’Université de Lorraine.
 
 - LinkedIn : www.linkedin.com/in/msdiallo-data-scientist
 - E-mail : msdiallo1441@gmail.com
