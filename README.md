@@ -329,7 +329,7 @@ VAR segment =
         "À classer"
     )
 RETURN
-    IF ( e = "DIR_CLIENTELE", segment, 'Journal des dossiers'[Groupe équipe] )
+    IF ( e = "DCEI", segment, 'Journal des dossiers'[Groupe équipe] )
 ```
 
 ### 7.3 Pourquoi des jours ouvrés
